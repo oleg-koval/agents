@@ -24,7 +24,7 @@ Reusable agent roles and delivery pipelines for repositories owned by Oleg Koval
 | Pipeline | When to use |
 | --- | --- |
 | [Delivery](pipelines/delivery.md) | Scoped feature or repair from brief to evidence |
-| [Charter](pipelines/charter.md) | A target repo has `.charter/rules.toml` and `.charter/checks.toml` |
+| [Charter](pipelines/charter.md) | A target repo has `.charter/rules.toml` or `.charter/checks.toml` |
 | [Review](pipelines/review.md) | Independent diff review and finding resolution |
 | [Release](pipelines/release.md) | Handoff from checked code to deployed acceptance |
 

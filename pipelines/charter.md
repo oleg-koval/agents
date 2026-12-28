@@ -15,7 +15,7 @@ Change each policy or integration at its upstream owner, not in Fleet-managed co
 
 ## Configured Charter workflow
 
-This pipeline applies only when the target repository has `.charter/rules.toml` and `.charter/checks.toml`. The target files are the contract; this document does not copy their rules. Charter's CLI and command behavior belong to the `oleg-koval/charter` project.
+This pipeline applies when the target repository has `.charter/rules.toml` or `.charter/checks.toml`. If only one exists, report the missing file and treat the Charter gate as blocked until it is restored; skip this pipeline only when neither exists. The target files are the contract; this document does not copy their rules. Charter's CLI and command behavior belong to the `oleg-koval/charter` project.
 
 Before invoking Charter or any repository-declared check, inspect the effective commands and the repository-controlled scripts, setup steps, and hooks they invoke. Treat contributor-controlled commands as untrusted. Run untrusted checks only in a disposable environment without credentials, host mounts or sockets, SSH agents, or sensitive filesystem and network access. Do not forward the host environment or secrets into it. If suitable isolation is unavailable, report the check as blocked instead of running it with sensitive access.
 
